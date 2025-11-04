@@ -3,14 +3,14 @@ import { StyleSheet, Pressable, FlatList, Text, View } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../_layout";
 
-type Props = NativeStackScreenProps<RootStackParamList, "PostList">;
+type Props = NativeStackScreenProps<RootStackParamList, "List">;
 
 const POSTS = [
   {
-    id: "1",
-    title: "React Native is Awesome",
+    id: '1',
+    title: 'React Native is Awesome',
     content:
-      "React Native lets you build mobile apps using only JavaScript. Learn once, write anywhere! This is a fake post used for the exercise.",
+      'React Native lets you build mobile apps using only JavaScript. Learn once, write anywhere! This is a fake post used for the exercise.',
   },
   {
     id: "2",
@@ -32,18 +32,34 @@ const POSTS = [
   },
 ];
 
-export default function PostListScreen({ navigation }: Props) {
+
+export default function ListScreen({ navigation }: Props) {
   function renderItem({ item }: { item: (typeof POSTS)[number] }) {
-    return (
-      <>
-        {/* Replace this with your code here for each item to render (Use Pressable Component) */}
-      </>
-    );
+    return (<>
+      <Pressable style ={styles.item} 
+       onPress={()=>{
+        navigation.navigate('Detail', { 
+ postId: item.id,
+ title:item.title,  
+ content:item.content,
+})
+
+       }}
+       >
+    <Text>{item.id}</Text>
+      </Pressable>
+    </>);
   }
 
   return (
     <View style={styles.container}>
-      {/* Replace this with your code to render the list of items */}
+      <FlatList
+      data={POSTS}
+      renderItem={renderItem}
+      keyExtractor={(item) => item.id}
+      />
+
+      
     </View>
   );
 }
@@ -65,4 +81,26 @@ const styles = StyleSheet.create({
   itemPressed: {
     opacity: 0.7,
   },
+  header: {
+    backgroundColor: "#4CAF50", 
+    height: 70,                 
+    justifyContent: "center",    
+    alignItems: "center",        
+    shadowColor: "#000",        
+    shadowOpacity: 0.2,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 5,               
+  },
+  title: {
+    color: "#fff",               
+    fontSize: 20,                
+    fontWeight: "bold",         
+    textAlign: "center",         
+    letterSpacing: 1,           
+    textTransform: "uppercase",  
+  },
+  
 });
+
+
+ 
