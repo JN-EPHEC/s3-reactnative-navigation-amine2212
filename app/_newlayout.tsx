@@ -40,7 +40,7 @@ function Shop (){
 function Card (){
   return (
  <View style={styles.container}>
-      <Text style={styles.header}>Profil Informations</Text>
+      <Text style={styles.header}>My card</Text>
 
       <View style={styles.row}>
         <Text style={styles.label}>Produit: </Text>
